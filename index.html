@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opération Entretien - Quiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="network.css">
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="intro" role="dialog" aria-label="Introduction">
+<div class="term">
+<div class="radar" aria-hidden="true"><b></b></div>
+<p>&gt; CANAL SÉCURISÉ (FICTIF)</p>
+<p id="code" aria-hidden="true">################</p>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<p id="status" role="status">Déchiffrement : 0 %</p>
+<button id="skip">Passer l'intro</button>
+</div>
+</div>
+<main>
+<header class="hq">
+<div>
+<div class="tag">DOSSIER D'ENTRAÎNEMENT · DOCUMENT FICTIF</div>
+<h1>OPÉRATION ENTRETIEN</h1>
+<div class="redact" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="stamp">TOP SECRET (pour de faux)</div>
+</div>
+<div class="radar" aria-hidden="true"><b></b></div>
+</header>
+<div class="counters" role="status"><span>POINTS <b id="pts">0</b></span><span>SESSIONS <b id="nb">0</b></span><span>RÉUSSITE <b id="rate">–</b></span></div>
+<div id="app" aria-live="polite"></div>
+<p><small>Quiz personnel de révision, sans lien avec un service officiel.</small></p>
+<button id="home" type="button" hidden>← Retour au QG</button>
+</main>
+<script src="progress.js"></script>
+<script src="labs.js"></script>
+<script src="script.js"></script>
+<script src="videos.js"></script>
+<script src="lessons.js"></script>
+<script src="optim.js"></script>
+<script src="terminal.js"></script>
+<script src="sentinelle.js"></script>
+<script src="games2.js"></script>
+<script src="fx.js"></script>
+<script src="network.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>
