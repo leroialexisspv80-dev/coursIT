@@ -1,12 +1,12 @@
-body{background-color:#0a0f0d;background-image:linear-gradient(#7dff9b12 1px,transparent 1px),linear-gradient(90deg,#7dff9b12 1px,transparent 1px);background-size:32px 32px;color:#1c1a17}
-main>p{color:#b9c9bd;text-align:center}
-.hq{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#d8ffe2;border:1px solid #7dff9b66;background:#0f1a15;padding:clamp(12px,3vw,24px);box-shadow:0 0 30px #7dff9b22}
-.hq h1{text-shadow:0 0 12px #7dff9b99;letter-spacing:.04em}
-.tag{font-size:.75rem;color:#7dff9b}
+body{background-color:#050c1d;background-image:linear-gradient(#5cc8ff12 1px,transparent 1px),linear-gradient(90deg,#5cc8ff12 1px,transparent 1px);background-size:32px 32px;color:#1c1a17}
+main>p{color:#a9bfdc;text-align:center}
+.hq{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#e6f3ff;border:1px solid #5cc8ff66;background:#0b1a36;padding:clamp(12px,3vw,24px);box-shadow:0 0 30px #5cc8ff22}
+.hq h1{text-shadow:0 0 12px #5cc8ff99;letter-spacing:.04em}
+.tag{font-size:.75rem;color:#5cc8ff}
 .hq .stamp{color:#ff8d80;border-color:#ff8d80;margin-top:8px}
-.redact{display:flex;gap:8px;margin:0 0 6px}.redact i{height:10px;width:70px;background:#000;border:1px solid #7dff9b44}.redact i:nth-child(2){width:110px}.redact i:nth-child(3){width:40px}
-.radar{position:relative;flex:none;width:clamp(64px,18vw,130px);aspect-ratio:1;border-radius:50%;border:2px solid #7dff9b;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 14%,#7dff9b55 15% 16%),#07110b}
-.radar b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#7dff9bcc,transparent 80deg,transparent);animation:spin 3s linear infinite}
+.redact{display:flex;gap:8px;margin:0 0 6px}.redact i{height:10px;width:70px;background:#000;border:1px solid #5cc8ff44}.redact i:nth-child(2){width:110px}.redact i:nth-child(3){width:40px}
+.radar{position:relative;flex:none;width:clamp(64px,18vw,130px);aspect-ratio:1;border-radius:50%;border:2px solid #5cc8ff;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 14%,#5cc8ff55 15% 16%),#06102a}
+.radar b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#5cc8ffcc,transparent 80deg,transparent);animation:spin 3s linear infinite}
 .radar::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#ff8d80;top:28%;left:64%;animation:blink 1.5s steps(2) infinite}
 #intro .radar{margin:0 auto 12px;width:140px}
 #app{position:relative;margin-top:40px;padding:clamp(14px,3.5vw,28px);background:#d9c59a;background-image:repeating-linear-gradient(0deg,transparent 0 27px,#1c1a1710 28px);box-shadow:0 12px 40px #000a;border-radius:0 6px 6px 6px}
@@ -16,11 +16,13 @@ main>p{color:#b9c9bd;text-align:center}
 #app button{position:relative;border-width:1px;border-left:8px solid #8f1710;box-shadow:3px 3px 0 #1c1a1766;transition:transform .15s,box-shadow .15s}
 #app button:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1c1a1766}
 @media (hover:hover){#app button:not(:disabled):hover{box-shadow:6px 6px 0 #1c1a1766;filter:brightness(1.08)}}
-#app button.ok{background:#1f5132;border-left-color:#7dff9b}#app button.ko{background:#8f1710;border-left-color:#1c1a17}
+#app button.ok{background:#1458a8;border-left-color:#5cc8ff}#app button.ko{background:#8f1710;border-left-color:#1c1a17}
 #app .box{border:1px solid #1c1a17;box-shadow:0 4px 10px #0004;transform:rotate(-.3deg)}
-#intro{background:radial-gradient(circle,#10261a,#050806 70%)}
+#intro{background:radial-gradient(circle,#0d2552,#030713 70%)}
 #intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0005 4px)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes blink{50%{opacity:.15}}
 @media (max-width:420px){.hq{flex-direction:column-reverse;text-align:center}.redact{justify-content:center}}
-@media (prefers-reduced-motion:reduce){.radar b,.radar::after{animation:none}#app button{transition:none}}
+html.calm .radar b,html.calm .radar::after{animation:none}
+html.calm #app button{transition:none}
+

@@ -16,6 +16,8 @@ terminal:svg('<rect class="s" x="70" y="8" width="180" height="88" rx="6"/><path
 sentinel:svg('<circle class="l" cx="160" cy="55" r="50"/><circle class="l" cx="160" cy="55" r="28"/><path class="sweep" d="M160 55L160 5A50 50 0 0 1 203 30Z"/>'+flow('M45 30L160 55')+flow('M280 82L160 55',.9)+pc(10,8)+server(264,42)),
 firewall:svg(flow('M20 30H135')+flow('M20 80H135',.7)+flow('M185 55H262',1.2)+'<g class="door"><rect class="s" x="140" y="10" width="40" height="90"/><path class="l" d="M140 28H180M140 46H180M140 64H180M140 82H180M160 10V28M150 28V46M170 46V64M150 64V82M160 82V100"/></g>'+server(264,24)),
 hunt:svg('<rect class="s" x="60" y="8" width="200" height="94" rx="6"/><path class="l" d="M76 26H230M76 44H210M76 80H225"/><path class="g" d="M76 62H195"/><g class="lens" transform="translate(0 6)"><circle class="g" cx="90" cy="56" r="18"/><path class="g" d="M103 69L118 86"/></g>'),
+subnet:svg([0,1,2,3].map(i=>`<g class="door" style="animation-delay:${i*.5}s"><rect class="s" x="${24+i*69}" y="34" width="64" height="44" rx="3"/><text x="${56+i*69}" y="61">.${i*64}</text></g>`).join('')+flow('M24 94H296')),
+ticket:svg([0,1,2].map(i=>`<g class="slide" style="animation-delay:${i*.3}s"><rect class="s" x="${40+i*14}" y="${10+i*30}" width="150" height="26" rx="4"/><circle class="led d${i+1}" cx="${54+i*14}" cy="${23+i*30}" r="4"/><path class="l" d="M${68+i*14} ${23+i*30}H${175+i*14}"/></g>`).join('')+'<g class="float"><circle class="s" cx="270" cy="55" r="28"/><path class="chk" d="M257 55L266 65L284 45"/></g>'),
 oral:svg('<g class="float"><circle class="s" cx="110" cy="40" r="18"/><path class="s" d="M80 96Q82 64 110 64T140 96Z"/></g><rect class="s" x="165" y="22" width="90" height="48" rx="10"/><circle class="led" cx="190" cy="46" r="5"/><circle class="led d2" cx="210" cy="46" r="5"/><circle class="led d3" cx="230" cy="46" r="5"/>')};
 let stage=null;
 function scene(kind){const h=app.querySelector('h2');if(!h)return;stage=document.createElement('div');stage.className='scene';
@@ -46,8 +48,10 @@ mission=withScene(mission,name=>name==='Routage'?'routing':'config');sequence=wi
 operation=withScene(operation,'terminal');sortie=withScene(sortie,'sentinel');oral=withScene(oral,'oral');
 play=withScene(play,'sentinel');
 fwGame=withScene(fwGame,'firewall');firewall=withScene(firewall,'firewall');hunt=withScene(hunt,'hunt');
+drill=withScene(drill,'subnet');subnets=withScene(subnets,'subnet');calc=withScene(calc,'subnet');
+tickets=withScene(tickets,'ticket');queue=withScene(queue,'ticket');exam=withScene(exam,'oral');examRun=withScene(examRun,'oral');
 // Icônes du QG
-const ICONS=[[/Pare-feu/,'firewall'],[/Chasse/,'hunt'],[/Terminal/,'terminal'],[/Sentinelle/,'sentinel'],[/ports/i,'ports'],[/Intervention/,'incident'],[/hameçonnage/i,'phish'],[/Configuration/,'config'],[/routage/i,'routing'],[/baie/i,'rack'],[/Interrogatoire/,'oral']];
+const ICONS=[[/Examen blanc/,'oral'],[/Sous-réseaux/,'subnet'],[/tickets/i,'ticket'],[/Pare-feu/,'firewall'],[/Chasse/,'hunt'],[/Terminal/,'terminal'],[/Sentinelle/,'sentinel'],[/ports/i,'ports'],[/Intervention/,'incident'],[/hameçonnage/i,'phish'],[/Configuration/,'config'],[/routage/i,'routing'],[/baie/i,'rack'],[/Interrogatoire/,'oral']];
 const _mf=menu;menu=()=>{_mf();[...app.children].forEach((b,i)=>{if(b.tagName!=='BUTTON')return;const f=ICONS.find(x=>x[0].test(b.textContent));if(!f)return;
  b.classList.add('card');b.style.animationDelay=i*30+'ms';const s=document.createElement('span');s.className='ico';s.innerHTML=SCENES[f[1]];b.prepend(s)})};
 menu();
